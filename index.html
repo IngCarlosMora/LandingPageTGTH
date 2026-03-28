@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Landing Pages para Talento Humano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: Warm Neutrals with Indigo/Teal Accents -->
+    <!-- Application Structure Plan: The SPA is structured as a linear, scrolling "Digital Playbook". It starts with a motivational hero section, introduces the core concept (Vibecoding), visualizes the tool ecosystem (Chart.js), provides actionable templates (Interactive Tabs for Prompts), enforces rules (Interactive Checklist), and concludes with delivery logistics and the final pitch. This linear but highly interactive flow ensures trainees consume the information chronologically while actively engaging with the tools and requirements, maximizing retention and usability. -->
+    <!-- Visualization & Content Choices: 
+         1. Tools Ecosystem -> Goal: Compare tool capabilities -> Viz: Chart.js Bar Chart -> Interaction: Hover tooltips -> Justification: Shows visually which tool is best for logic vs design without reading a dense table -> Library: Chart.js (NO SVG).
+         2. Master Prompts -> Goal: Organize actionable content -> Viz: Tabbed Interface -> Interaction: Click to switch cases -> Justification: Prevents overwhelming text; focuses user on one scenario at a time -> Method: HTML/JS.
+         3. Acceptance Checklist -> Goal: Enforce requirements -> Viz: Interactive Checklist -> Interaction: Click to cross out -> Justification: Active participation increases adherence to the rules -> Method: HTML/JS. 
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        /* Typography and Base Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            color: #1e293b; /* slate-800 */
+        }
+        
+        /* Chart Container Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 250px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Transitions */
+        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .checklist-item.completed {
+            text-decoration: line-through;
+            color: #94a3b8;
+            background-color: #f1f5f9;
+        }
+    </style>
+</head>
+<body class="antialiased scroll-smooth">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur shadow-sm z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center font-bold text-xl text-indigo-700">
+                    <span class="mr-2">🚀</span> TH-Playbook
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#vibecoding" class="text-slate-600 hover:text-indigo-600 text-sm font-medium transition-colors">Vibecoding</a>
+                    <a href="#herramientas" class="text-slate-600 hover:text-indigo-600 text-sm font-medium transition-colors">Herramientas</a>
+                    <a href="#prompts" class="text-slate-600 hover:text-indigo-600 text-sm font-medium transition-colors">Prompts Maestros</a>
+                    <a href="#requisitos" class="text-slate-600 hover:text-indigo-600 text-sm font-medium transition-colors">Checklist</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 px-4 text-center bg-gradient-to-b from-indigo-50 to-slate-50">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+                Crea Landing Pages Pro con <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-teal-500">IA y Vibecoding</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+                Guía interactiva para aprendices del Tecnólogo en Gestión del Talento Humano. Transforma tus competencias en soluciones digitales reales para las Pymes.
+            </p>
+            <a href="#vibecoding" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-indigo-600 hover:bg-indigo-700 md:py-4 md:text-lg transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                Iniciar el Recorrido ↓
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <!-- 1. Vibecoding -->
+        <section id="vibecoding" class="scroll-mt-24">
+            <div class="mb-8 text-center md:text-left">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">1. ¿Qué es el "Vibecoding"? ⚡</h2>
+                <p class="text-slate-600 max-w-3xl">Entiende la diferencia entre los enfoques modernos de creación web. Esta sección te explica por qué ya no necesitas ser programador para construir soluciones de Talento Humano.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="text-4xl mb-4">🗣️</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Vibecoding</h3>
+                    <p class="text-slate-600 mb-4">Es la capacidad de "programar por conversación". Tú le describes a la IA la "vibra", el flujo y la función de la página, y la IA genera el código (React, HTML, CSS) en tiempo real.</p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li>✔️ Interacciones complejas</li>
+                        <li>✔️ Personalización total</li>
+                        <li>✔️ Lógica a medida</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="text-4xl mb-4">🖱️</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">No-Code</h3>
+                    <p class="text-slate-600 mb-4">Generan la estructura completa (textos + diseño) a partir de una sola instrucción o arrastrando elementos visuales.</p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li>✔️ Diseño ultrarrápido</li>
+                        <li>✔️ Curva de aprendizaje baja</li>
+                        <li>✔️ Plantillas listas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Herramientas Recomendadas -->
+        <section id="herramientas" class="scroll-mt-24">
+            <div class="mb-8 text-center md:text-left">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">2. Ecosistema de Herramientas (2025-2026)</h2>
+                <p class="text-slate-600 max-w-3xl">Las herramientas han pasado de generar simples páginas a crear <strong>Sistemas de Gestión</strong> completos. Analiza la comparativa a continuación para elegir la adecuada para tu proyecto.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mb-8">
+                <h3 class="text-lg font-semibold text-center text-slate-700 mb-4">Comparativa: Facilidad de Uso vs. Capacidad de Desarrollo</h3>
+                <div class="chart-container">
+                    <canvas id="toolsChart"></canvas>
+                </div>
+                <p class="text-xs text-center text-slate-400 mt-4">Analiza el gráfico interactivo para comprender qué herramienta se ajusta mejor a tu nivel técnico y los requisitos del problema de TH.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tool Cards populated by JS -->
+                <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
+                    <span class="inline-block px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-bold rounded-full mb-3">2025-2026</span>
+                    <h4 class="font-bold text-lg text-slate-800">Lovable.dev</h4>
+                    <p class="text-sm text-slate-600 mt-2">La herramienta líder actual de Vibecoding. Crea aplicaciones web completas con bases de datos solo describiéndolas.</p>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
+                    <span class="inline-block px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-bold rounded-full mb-3">2025-2026</span>
+                    <h4 class="font-bold text-lg text-slate-800">Create.xyz</h4>
+                    <p class="text-sm text-slate-600 mt-2">Permite crear componentes inteligentes (como calculadoras de nómina o filtros de CV) usando solo lenguaje natural.</p>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
+                    <span class="inline-block px-3 py-1 bg-teal-100 text-teal-800 text-xs font-bold rounded-full mb-3">2024-2025</span>
+                    <h4 class="font-bold text-lg text-slate-800">Bolt.new / v0.dev</h4>
+                    <p class="text-sm text-slate-600 mt-2">Excelente para prototipos rápidos de interfaces modernas y ultra-rápidas.</p>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
+                    <span class="inline-block px-3 py-1 bg-teal-100 text-teal-800 text-xs font-bold rounded-full mb-3">2024-2025</span>
+                    <h4 class="font-bold text-lg text-slate-800">Gamma.app</h4>
+                    <p class="text-sm text-slate-600 mt-2">La forma más rápida de tener una landing page con diseño profesional y contenido generado por IA en segundos.</p>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
+                    <span class="inline-block px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-bold rounded-full mb-3">2025-2026</span>
+                    <h4 class="font-bold text-lg text-slate-800">Softr + AI</h4>
+                    <p class="text-sm text-slate-600 mt-2">Ideal para crear <strong>Portales de Empleados</strong> que necesitan que el usuario inicie sesión para ver su información.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Prompts Maestros -->
+        <section id="prompts" class="scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">3. Prompts Maestros por Caso ✍️</h2>
+                <p class="text-slate-600 max-w-3xl">Para que la IA trabaje bien, el prompt debe ser específico. Selecciona un caso para ver el problema que resuelve, la herramienta sugerida y el prompt exacto que debes utilizar.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <!-- Tabs -->
+                <div class="flex border-b border-slate-200 overflow-x-auto">
+                    <button class="tab-btn active flex-1 py-4 px-6 text-center font-semibold text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50/50 transition-colors whitespace-nowrap" data-target="casoA">
+                        Caso A: Atracción (Reclutamiento)
+                    </button>
+                    <button class="tab-btn flex-1 py-4 px-6 text-center font-medium text-slate-500 hover:text-indigo-600 hover:bg-slate-50 border-b-2 border-transparent transition-colors whitespace-nowrap" data-target="casoB">
+                        Caso B: Bienestar (Fidelización)
+                    </button>
+                    <button class="tab-btn flex-1 py-4 px-6 text-center font-medium text-slate-500 hover:text-indigo-600 hover:bg-slate-50 border-b-2 border-transparent transition-colors whitespace-nowrap" data-target="casoC">
+                        Caso C: Onboarding Gamificado
+                    </button>
+                </div>
+
+                <!-- Content -->
+                <div class="p-6 md:p-8">
+                    <!-- Caso A -->
+                    <div id="casoA" class="tab-content active">
+                        <div class="flex flex-col md:flex-row gap-6 mb-6">
+                            <div class="flex-1 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">El Problema</h4>
+                                <p class="text-slate-700 font-medium">La Pyme necesita atraer candidatos para vacantes operativas de forma estructurada.</p>
+                            </div>
+                            <div class="flex-1 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Herramienta Sugerida</h4>
+                                <p class="text-slate-700 font-medium text-indigo-600">Gamma.app o Framer AI</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 rounded-xl p-6 relative group">
+                            <span class="absolute top-0 right-0 bg-indigo-500 text-white text-xs px-3 py-1 rounded-bl-xl rounded-tr-xl font-mono">Prompt</span>
+                            <p class="text-slate-300 font-mono text-sm leading-relaxed mt-2">
+                                "Crea una landing page profesional para el área de Talento Humano de una Pyme llamada [Nombre Empresa]. El objetivo es atraer candidatos para vacantes operativas. Debe tener: 1. Un encabezado hero con una frase que inspire confianza. 2. Una sección de 'Nuestra Cultura' con 3 pilares (Respeto, Crecimiento, Estabilidad). 3. Una sección con los beneficios de trabajar con nosotros (Seguridad social, bonos, clima laboral). 4. Un formulario simple de contacto al final. Usa colores corporativos [Color 1] y [Color 2]."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Caso B -->
+                    <div id="casoB" class="tab-content">
+                        <div class="flex flex-col md:flex-row gap-6 mb-6">
+                            <div class="flex-1 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">El Problema</h4>
+                                <p class="text-slate-700 font-medium">Crear un espacio interactivo para gestionar los beneficios de los trabajadores.</p>
+                            </div>
+                            <div class="flex-1 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Herramienta Sugerida</h4>
+                                <p class="text-slate-700 font-medium text-teal-600">Lovable.dev o Bolt.new</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 rounded-xl p-6 relative group">
+                            <span class="absolute top-0 right-0 bg-teal-500 text-white text-xs px-3 py-1 rounded-bl-xl rounded-tr-xl font-mono">Prompt</span>
+                            <p class="text-slate-300 font-mono text-sm leading-relaxed mt-2">
+                                "Actúa como un Desarrollador Senior y experto en TH. Crea una Single Page Application (SPA) para una Pyme. La página debe incluir: 1. Un tablero visual de beneficios para empleados. 2. Un buscador de convenios educativos. 3. Un widget interactivo donde el empleado pueda calcular cuántos días de vacaciones tiene disponibles (simulación). Usa un diseño moderno, tipo Glassmorphism, con tipografía Sans Serif legible y colores pasteles profesionales."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Caso C -->
+                    <div id="casoC" class="tab-content">
+                        <div class="flex flex-col md:flex-row gap-6 mb-6">
+                            <div class="flex-1 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">El Problema</h4>
+                                <p class="text-slate-700 font-medium">Mejorar la experiencia del primer día de un nuevo empleado mediante dinámicas.</p>
+                            </div>
+                            <div class="flex-1 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Herramienta Sugerida</h4>
+                                <p class="text-slate-700 font-medium text-orange-500">Create.xyz</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 rounded-xl p-6 relative group">
+                            <span class="absolute top-0 right-0 bg-orange-500 text-white text-xs px-3 py-1 rounded-bl-xl rounded-tr-xl font-mono">Prompt</span>
+                            <p class="text-slate-300 font-mono text-sm leading-relaxed mt-2">
+                                "Genera una landing page de bienvenida para nuevos empleados. Incluye una barra de progreso visual de 'Mi primer día', una sección de video (placeholder) y un checklist interactivo de documentos que deben entregar. Al marcar todo el checklist, debe aparecer un mensaje de celebración con confeti."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Requisitos de Aceptación -->
+        <section id="requisitos" class="scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">4. Checklist de Evaluación (Puntos de Oro) ✅</h2>
+                <p class="text-slate-600 max-w-3xl">Antes de entregar, verifica que tu proyecto cumple con los estándares exigidos por el instructor. Haz clic en cada ítem para marcarlo como completado en tu revisión final.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 md:p-6" id="checklist-container">
+                <!-- Checklist items generated by JS -->
+            </div>
+        </section>
+
+        <!-- 5. Entrega y Presentación -->
+        <section id="entrega-pitch" class="scroll-mt-24 mb-24">
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Entrega -->
+                <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 text-9xl opacity-10">📥</div>
+                    <h3 class="text-2xl font-bold text-indigo-900 mb-4 relative z-10">Instrucciones de Entrega</h3>
+                    <ul class="space-y-4 relative z-10">
+                        <li class="flex items-start">
+                            <span class="bg-indigo-200 text-indigo-800 rounded-full w-6 h-6 flex items-center justify-center font-bold text-xs mr-3 mt-0.5">1</span>
+                            <p class="text-slate-700"><strong>Plataforma:</strong> Entrega vía Google Classroom.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-indigo-200 text-indigo-800 rounded-full w-6 h-6 flex items-center justify-center font-bold text-xs mr-3 mt-0.5">2</span>
+                            <p class="text-slate-700"><strong>Formato:</strong> Enlace (URL) publicado o el archivo HTML descargado.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-indigo-200 text-indigo-800 rounded-full w-6 h-6 flex items-center justify-center font-bold text-xs mr-3 mt-0.5">3</span>
+                            <p class="text-slate-700"><strong>Identificación:</strong> Tu nombre y el nombre de la Pyme deben estar visibles en el sitio web.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pitch al Empresario -->
+                <div class="bg-teal-50 border border-teal-100 rounded-2xl p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 text-9xl opacity-10">💼</div>
+                    <h3 class="text-2xl font-bold text-teal-900 mb-4 relative z-10">Cómo presentar al Empresario</h3>
+                    <p class="text-teal-800 mb-4 font-medium relative z-10">Cambia tu mentalidad: no estás entregando una tarea escolar.</p>
+                    
+                    <div class="bg-white rounded-xl p-5 border border-teal-200 relative z-10">
+                        <p class="text-sm text-red-500 font-bold mb-1 line-through">❌ "Hice una tarea en una web"</p>
+                        <hr class="my-3 border-teal-50">
+                        <p class="text-sm text-teal-700 font-bold mb-2">✅ Dí esto en su lugar:</p>
+                        <p class="text-slate-800 italic font-serif leading-relaxed">
+                            "He desarrollado una <strong>Estrategia de Transformación Digital</strong> para el área de Talento Humano. Esta herramienta optimiza el proceso de [Proceso], reduciendo la carga administrativa y modernizando la imagen de la empresa ante sus colaboradores."
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center border-t border-slate-800">
+        <p class="text-sm">Diseñado para la competencia: Proveer Información del Talento Humano.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Tools Ecosystem Chart (Chart.js) ---
+            const ctx = document.getElementById('toolsChart').getContext('2d');
+            
+            // Chart Data based on the report analysis
+            const toolsData = {
+                labels: ['Gamma.app', 'Bolt.new / v0.dev', 'Softr + AI', 'Create.xyz', 'Lovable.dev'],
+                datasets: [
+                    {
+                        label: 'Facilidad de Uso (No-Code)',
+                        data: [95, 80, 85, 75, 70],
+                        backgroundColor: 'rgba(20, 184, 166, 0.6)', // Teal 500
+                        borderColor: 'rgb(20, 184, 166)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Capacidad Lógica (Vibecoding)',
+                        data: [40, 85, 75, 90, 98],
+                        backgroundColor: 'rgba(79, 70, 229, 0.6)', // Indigo 600
+                        borderColor: 'rgb(79, 70, 229)',
+                        borderWidth: 1
+                    }
+                ]
+            };
+
+            const toolsChart = new Chart(ctx, {
+                type: 'bar',
+                data: toolsData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // CRITICAL for container responsiveness
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: { display: true, text: 'Puntuación (0-100)' }
+                        },
+                        x: {
+                            ticks: {
+                                callback: function(value) {
+                                    // Wrap labels longer than 16 chars
+                                    let label = this.getLabelForValue(value);
+                                    if(label.length > 16) {
+                                        return label.substr(0, 16) + '...';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + '%';
+                                }
+                            }
+                        }
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: false
+                    }
+                }
+            });
+
+            // --- 2. Master Prompts Tabs Logic ---
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active states
+                    tabBtns.forEach(b => {
+                        b.classList.remove('active', 'text-indigo-600', 'border-indigo-600', 'bg-indigo-50/50');
+                        b.classList.add('text-slate-500', 'border-transparent');
+                    });
+                    tabContents.forEach(c => c.classList.remove('active'));
+
+                    // Add active state to clicked
+                    btn.classList.add('active', 'text-indigo-600', 'border-indigo-600', 'bg-indigo-50/50');
+                    btn.classList.remove('text-slate-500', 'border-transparent');
+                    
+                    const targetId = btn.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // --- 3. Interactive Checklist Logic ---
+            const checklistItems = [
+                { id: 1, title: "Resolución de Problema", desc: "¿La página soluciona algo real (vacantes, bienestar, inducción)?" },
+                { id: 2, title: "Interactividad", desc: "Debe tener botones funcionales, formularios o componentes lógicos. No puede ser estática." },
+                { id: 3, title: "Adaptabilidad (Mobile First)", desc: "La página debe verse y funcionar perfectamente en celulares." },
+                { id: 4, title: "Originalidad (Regla de Equipo)", desc: "Proyecto individual. Está estrictamente prohibido repetir el mismo tema entre integrantes." },
+                { id: 5, title: "Copywriting de TH", desc: "Textos profesionales que usen la técnica AIDA (Atención, Interés, Deseo, Acción)." }
+            ];
+
+            const checklistContainer = document.getElementById('checklist-container');
+
+            checklistItems.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'checklist-item p-4 mb-3 rounded-xl border border-slate-200 cursor-pointer transition-all hover:border-indigo-300 hover:shadow-sm flex items-start gap-4';
+                
+                itemDiv.innerHTML = `
+                    <div class="mt-1">
+                        <div class="w-6 h-6 rounded border-2 border-slate-300 flex items-center justify-center check-box transition-colors">
+                            <span class="text-white opacity-0 font-bold text-sm leading-none">✓</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg item-title">${item.title}</h4>
+                        <p class="text-sm item-desc">${item.desc}</p>
+                    </div>
+                `;
+
+                itemDiv.addEventListener('click', function() {
+                    this.classList.toggle('completed');
+                    const checkBox = this.querySelector('.check-box');
+                    const checkIcon = this.querySelector('span');
+                    
+                    if (this.classList.contains('completed')) {
+                        checkBox.classList.replace('border-slate-300', 'border-emerald-500');
+                        checkBox.classList.add('bg-emerald-500');
+                        checkIcon.classList.replace('opacity-0', 'opacity-100');
+                    } else {
+                        checkBox.classList.replace('border-emerald-500', 'border-slate-300');
+                        checkBox.classList.remove('bg-emerald-500');
+                        checkIcon.classList.replace('opacity-100', 'opacity-0');
+                    }
+                });
+
+                checklistContainer.appendChild(itemDiv);
+            });
+        });
+    </script>
+</body>
+</html>
